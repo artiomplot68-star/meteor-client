@@ -50,3 +50,8 @@ jobs:
           npm run webhook -- ${{ steps.build-number.outputs.number }} ${{ github.ref_name }} https://api.github.com/repos/MeteorDevelopment/meteor-client/compare/${{ github.event.before }}...${{ github.event.after }} false
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+- name: Upload Artifact
+  uses: actions/upload-artifact@v4
+  with:
+    name: soft3000-client
+    path: build/libs/*.jar
